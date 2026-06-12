@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Family Structures & Types | PHN Study Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+        .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover, .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #0e7c7c; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { family: { light: '#ecfdf5', DEFAULT: '#0f766e', dark: '#064e3b', accent: '#d97706' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-family-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-people-group mr-2"></i> Family Types</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-family-dark to-family text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-people-group text-family-light mr-2"></i> Family Structures</h1>
+            <p class="text-sm text-slate-300 mt-1 font-medium">CHN White Book · PHN Review</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-family-light text-family-dark border-r-4 border-family-dark"><i class="fa-solid fa-house w-6 nav-icon"></i> Start</button></li>
+                <li><button onclick="showSection('definitions')" id="btn-definitions" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-book-open w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Key Definitions & Concepts</button></li>
+                <li><button onclick="showSection('structures')" id="btn-structures" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-diagram-project w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Types of Family Structures</button></li>
+                <li><button onclick="showSection('healthtasks')" id="btn-healthtasks" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-list-check w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Family Health Tasks</button></li>
+                <li><button onclick="showSection('assessment')" id="btn-assessment" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-clipboard-list w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Family Assessment & Tools</button></li>
+                <li><button onclick="showSection('phnrole')" id="btn-phnrole" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> PHN Role in Family Health</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Mnemonics & Key Facts</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <!-- Active Recall Toggle -->
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-family mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-family"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-family-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5"><i class="fa-solid fa-people-arrows text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-family-light mb-6"><i class="fa-solid fa-house-chimney-user text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase tracking-widest">Community Health Nursing</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 drop-shadow-md">Family Structures & Types<br><span class="text-3xl md:text-5xl text-family-light">(CHN White Book)</span></h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10"><p class="text-lg font-medium">"The family is the basic unit of the community – understanding its structure is key to effective PHN practice."</p></div>
+                        <button onclick="unlockFirstSection()" class="bg-family hover:bg-family-dark text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto">Start Module <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: Definitions & Concepts (CHN White Book pages 128, 378) -->
+            <section id="definitions" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-family pb-3"><i class="fa-solid fa-book-open text-family mr-4"></i> Key Definitions & Concepts</h2>
+                    <div class="bg-slate-50 border-l-4 border-family p-4 mb-6 rounded-r">
+                        <p><strong class="text-family-dark">Family (CHN White Book, p. 128):</strong> "The basic unit of the community. All members of the family are empowered to maintain their health status." Public health views the family as a whole, not individually.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-circle-info text-family"></i> Family Defined</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-sm">
+                                <li>Two or more persons related by blood, marriage, or adoption living together.</li>
+                                <li>Functions: provision of physical care, emotional support, socialization, and health maintenance.</li>
+                                <li>The family is the primary unit for health promotion and disease prevention.</li>
+                                <li>CHN focuses on family as client – interventions target the family system.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-xl border">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-chart-simple text-family"></i> Determinants of Family Health</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li>Income and social status</li>
+                                <li>Education</li>
+                                <li>Physical environment</li>
+                                <li>Social support networks</li>
+                                <li>Culture, customs, beliefs</li>
+                                <li>Genetics, personal behavior, health services, gender</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('definitions')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3 text-2xl text-family"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Types of Family Structures -->
+            <section id="structures" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-family pb-3"><i class="fa-solid fa-diagram-project text-family mr-4"></i> Types of Family Structures</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-5 rounded-xl border-red-200">
+                            <h3 class="font-bold text-lg text-red-800">Traditional / Common Types</h3>
+                            <ul class="list-disc pl-5 text-sm mt-2">
+                                <li><span class="reveal-text">Nuclear family</span> – parents and children (most common in urban areas).</li>
+                                <li><span class="reveal-text">Extended family</span> – includes grandparents, aunts, uncles, etc. living together or nearby (common in rural Philippines).</li>
+                                <li><span class="reveal-text">Single‑parent family</span> – one parent raising children (due to death, divorce, separation, or choice).</li>
+                                <li><span class="reveal-text">Blended (step) family</span> – remarried parents with children from previous marriages.</li>
+                                <li><span class="reveal-text">Empty nest family</span> – children have left home; older couple living alone.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-xl border-blue-200">
+                            <h3 class="font-bold text-lg text-blue-800">Emerging / Other Types</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li><span class="reveal-text">Cohabiting family</span> – unmarried couple living together with or without children.</li>
+                                <li><span class="reveal-text">Same‑sex couple family</span> – two partners of the same gender with or without children.</li>
+                                <li><span class="reveal-text">Grandparent‑headed family</span> – grandparents raising grandchildren (skipped generation).</li>
+                                <li><span class="reveal-text">Foster family</span> – temporary care of children by non‑biological parents.</li>
+                                <li><span class="reveal-text">Transnational family</span> – family members separated geographically (e.g., OFW families).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Flip card: Family structures mnemonic -->
+                    <div class="flip-card w-full md:w-2/3 mx-auto mt-6 mb-4 perspective-1000 cursor-pointer" id="flipCardFamily">
+                        <div class="relative h-44 w-full transition-all duration-500 transform-style-3d flip-inner rounded-xl">
+                            <div class="absolute h-full w-full bg-slate-50 border-2 border-slate-300 rounded-xl shadow-md flex flex-col items-center justify-center backface-hidden"><p class="text-sm font-bold">Tap/Hover</p><h3 class="text-2xl font-black text-family-dark">Family Types Mnemonic</h3></div>
+                            <div class="absolute h-full w-full bg-family-dark text-white rounded-xl shadow-lg flex flex-col items-center justify-center p-4 text-center backface-hidden rotate-y-180">
+                                <p class="text-sm leading-tight"><strong>N.E.S.B.C.S.G.T.F.</strong><br>Nuclear, Extended, Single‑parent, Blended, Cohabiting, Same‑sex, Grandparent, Transnational, Foster</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('structures')" class="mt-6 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Family Health Tasks (based on CHN White Book p. 379) -->
+            <section id="healthtasks" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-family pb-3"><i class="fa-solid fa-list-check text-family mr-4"></i> Family Health Tasks</h2>
+                    <div class="bg-amber-50 p-4 rounded-lg mb-6 border-l-4 border-amber-600">
+                        <p class="font-bold">According to the CHN White Book (p. 379), a healthy family is able to perform the following tasks:</p>
+                    </div>
+                    <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                        <li><span class="reveal-text">Recognize interruptions of health or development</span> – identify deviations from normal.</li>
+                        <li><span class="reveal-text">Seek appropriate healthcare</span> – use health services when needed (e.g., RHU, hospital).</li>
+                        <li><span class="reveal-text">Manage health and non‑health crises</span> – cope with illness, death, or economic stress.</li>
+                        <li><span class="reveal-text">Provide nursing care to sick, disabled, or dependent members</span> – home care skills.</li>
+                        <li><span class="reveal-text">Maintain an environment conducive to good health and personal development</span> – safe, clean, supportive home.</li>
+                        <li><span class="reveal-text">Maintain reciprocal relationship with the community and health institutions</span> – engage with schools, health centers, barangay.</li>
+                    </ul>
+                    <div class="mt-4 bg-cyan-50 p-3 rounded-lg border-l-4 border-cyan-600">
+                        <p class="font-bold">📌 The nurse evaluates family health tasks to determine the family’s capability to address health problems.</p>
+                    </div>
+                    <button onclick="openQuiz('healthtasks')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Family Assessment & Tools (CHN White Book pp. 54-57, 378) -->
+            <section id="assessment" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-family pb-3"><i class="fa-solid fa-clipboard-list text-family mr-4"></i> Family Assessment & Tools</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-database"></i> Data to Collect (Family Profile)</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li>Family structure and characteristics (composition, ages, gender, birth order).</li>
+                                <li>Socioeconomic and cultural factors (income, education, religion, ethnicity).</li>
+                                <li>Environmental factors (housing, water, sanitation).</li>
+                                <li>Health assessment of each member (physical, mental, nutritional).</li>
+                                <li>Value placed on prevention of disease.</li>
+                                <li>Competencies on family health care (health tasks).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-xl">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-tools"></i> Common Assessment Tools</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li><strong>Genogram</strong> – family tree illustrating relationships, health patterns, and genetic risks.</li>
+                                <li><strong>Ecomap</strong> – diagram of family’s connections with external systems (school, church, workplace).</li>
+                                <li><strong>Family APGAR</strong> – assesses family function (Adaptation, Partnership, Growth, Affection, Resolve).</li>
+                                <li><strong>Home visit / observation</strong> – assesses environment and family dynamics.</li>
+                                <li><strong>Nursing process</strong> – assessment, diagnosis, planning, implementation, evaluation.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="bg-indigo-50 p-3 rounded-lg mt-4 border-l-4 border-indigo-600">
+                        <p class="font-bold">🧬 Genogram symbols: male = square, female = circle, deceased = diagonal line, marriage = horizontal line, divorce = slash.</p>
+                    </div>
+                    <button onclick="openQuiz('assessment')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 5: PHN Role in Family Health (CHN White Book pp. 49-51) -->
+            <section id="phnrole" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-family pb-3"><i class="fa-solid fa-user-nurse text-family mr-4"></i> PHN Role in Family Health</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Conduct family assessment using nursing process (data collection, diagnosis, planning).</li>
+                        <li>Identify family structure, dynamics, and health needs.</li>
+                        <li>Provide health education tailored to the family’s type and resources.</li>
+                        <li>Assist the family in performing health tasks (e.g., care of sick members, maintaining healthy environment).</li>
+                        <li>Facilitate referrals to social services, mental health, or financial assistance when needed.</li>
+                        <li>Perform home visits – observe family interaction, environmental conditions, and deliver nursing care.</li>
+                        <li>Support family coping during crises (illness, death, financial stress).</li>
+                        <li>Empower families to become self‑reliant in health promotion.</li>
+                    </ul>
+                    <div class="bg-amber-50 p-4 rounded-lg mt-6 border-l-4 border-amber-600">
+                        <p class="font-bold">🏠 Home visit principles (CHN White Book p. 61):</p>
+                        <p>• Must have a purpose.<br>• Use all available information.<br>• Consider priority needs.<br>• Involve family in planning.<br>• Flexible schedule.</p>
+                    </div>
+                    <button onclick="openQuiz('phnrole')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl"><i class="fa-solid fa-list-check mr-3"></i> Take Quiz →</button>
+                </div>
+            </section>
+
+            <!-- SECTION 6: Mnemonics & Key Facts -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-family pb-3"><i class="fa-solid fa-brain text-family mr-4"></i> Mnemonics & Key Facts</h2>
+                    <div class="overflow-x-auto rounded-lg border">
+                        <table class="min-w-full text-sm">
+                            <thead class="bg-slate-800 text-white"><tr><th class="p-2">Topic</th><th class="p-2">Mnemonic</th><th class="p-2">Meaning</th></tr></thead>
+                            <tbody>
+                                <tr><td class="p-2 font-semibold">Family types (8 common)</td><td class="font-black text-family">NEST BCCGSF</td><td class="reveal-text">Nuclear, Extended, Single‑parent, Transnational, Blended, Cohabiting, Grandparent, Same‑sex, Foster</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-semibold">Family health tasks</td><td class="font-black text-family">R.M.P.P.M.R.</td><td class="reveal-text">Recognize, seek care, Manage crisis, Provide care, Maintain environment, Relationship with community</td></tr>
+                                <tr><td class="p-2 font-semibold">Family APGAR</td><td class="font-black text-family">APGAR</td><td class="reveal-text">Adaptation, Partnership, Growth, Affection, Resolve</td></tr>
+                                <tr class="bg-slate-50"><td class="p-2 font-semibold">Genogram symbols</td><td class="font-black text-family">□ ○ X</td><td class="reveal-text">Square = male, Circle = female, Diagonal line = deceased</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- Final Quiz Section -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final Comprehensive Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">50‑item exam covering definitions, family structures (nuclear, extended, single‑parent, blended, etc.), family health tasks, assessment tools (genogram, ecomap, APGAR), PHN role, and CHN White Book concepts. Score ≥80% to master the module.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 text-xl"><i class="fa-solid fa-flag-checkered mr-2"></i> Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b pb-4">Score at least <span class="font-bold text-family">80%</span> to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-family text-white font-bold py-4 rounded-xl hover:bg-family-dark transition-colors shadow-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        // ---------- QUIZ DATA (based on CHN White Book) ----------
+        const quizzes = {
+            definitions: { title: "Key Definitions & Concepts", next: "structures", questions: [
+                { q: "According to the CHN White Book (p. 128), the family is defined as:", options: ["A group of friends", "The basic unit of the community", "An economic production unit", "A religious organization"], ans: 1 },
+                { q: "Which of the following is NOT a determinant of family health?", options: ["Income and social status", "Education", "Social support networks", "Number of pets"], ans: 3 },
+                { q: "The public health perspective views the health of the family as:", options: ["Individually", "As a whole (family as unit)", "Only children", "Only the elderly"], ans: 1 },
+                { q: "Family functions include all EXCEPT:", options: ["Provision of physical care", "Emotional support", "Socialization", "Manufacturing of goods"], ans: 3 },
+                { q: "The CHN White Book states that the family is the primary unit for:", options: ["Economic growth", "Health promotion and disease prevention", "Political activism", "Entertainment"], ans: 1 },
+                { q: "Which of the following is a determinant of health according to the CHN White Book (p. 14)?", options: ["Income and social status", "Genetics", "Health services", "All of the above"], ans: 3 },
+                { q: "In community health nursing, the family is considered:", options: ["A barrier to care", "The client", "Only a setting", "Irrelevant"], ans: 1 },
+                { q: "A healthy family is able to perform tasks such as:", options: ["Seek appropriate healthcare", "Avoid all healthcare", "Isolate sick members", "Ignore health education"], ans: 0 },
+                { q: "The CHN White Book emphasizes that PHNs should view the family as:", options: ["A passive recipient of care", "An active partner in health", "A burden", "Only a source of data"], ans: 1 },
+                { q: "Family health assessment includes evaluation of:", options: ["Family structure", "Environmental factors", "Health tasks", "All of the above"], ans: 3 }
+            ] },
+            structures: { title: "Types of Family Structures", next: "healthtasks", questions: [
+                { q: "Which type of family consists of parents and their children living together?", options: ["Extended family", "Nuclear family", "Single-parent family", "Blended family"], ans: 1 },
+                { q: "A family that includes grandparents, aunts, uncles, and cousins in one household is called:", options: ["Nuclear", "Extended", "Cohabiting", "Foster"], ans: 1 },
+                { q: "A family headed by one parent (mother or father) is known as:", options: ["Blended", "Single‑parent", "Empty nest", "Transnational"], ans: 1 },
+                { q: "When a widowed or divorced parent remarries and brings children from previous marriages, this is a:", options: ["Nuclear family", "Blended (step) family", "Grandparent family", "Same‑sex family"], ans: 1 },
+                { q: "A family where both parents are OFWs and children are left with relatives in the Philippines is a:", options: ["Extended family", "Transnational family", "Foster family", "Cohabiting family"], ans: 1 },
+                { q: "Grandparents raising grandchildren without the parents present is a:", options: ["Empty nest", "Grandparent‑headed (skipped generation)", "Nuclear", "Cohabiting"], ans: 1 },
+                { q: "Which family type is most common in rural areas of the Philippines?", options: ["Nuclear", "Extended", "Single‑parent", "Same‑sex"], ans: 1 },
+                { q: "An unmarried couple living together with their child is an example of a:", options: ["Nuclear", "Cohabiting family", "Blended", "Foster"], ans: 1 },
+                { q: "When children have left home and the couple lives alone, it is called:", options: ["Extended", "Empty nest", "Single‑parent", "Transnational"], ans: 1 },
+                { q: "Temporary care of children by non‑biological parents is a:", options: ["Blended family", "Foster family", "Nuclear family", "Grandparent family"], ans: 1 }
+            ] },
+            healthtasks: { title: "Family Health Tasks", next: "assessment", questions: [
+                { q: "One of the family health tasks is to:", options: ["Ignore health problems", "Seek appropriate healthcare", "Avoid all healthcare facilities", "Blame each other"], ans: 1 },
+                { q: "A family that can manage health and non‑health crises demonstrates:", options: ["Dysfunction", "A health task (crisis management)", "Dependence", "Rejection"], ans: 1 },
+                { q: "Providing nursing care to a sick or disabled member at home is a family:", options: ["Burden", "Health task", "Legal requirement", "Optional activity"], ans: 1 },
+                { q: "Maintaining a clean and safe home environment is part of which family health task?", options: ["Recognizing interruptions", "Seeking care", "Maintaining conducive environment", "Community relationship"], ans: 2 },
+                { q: "The family health task of 'recognizing interruptions of health or development' means:", options: ["Identifying deviations from normal health", "Ignoring symptoms", "Self‑medicating", "Waiting for severe illness"], ans: 0 },
+                { q: "Which health task involves using barangay health centers, hospitals, and clinics appropriately?", options: ["Seek appropriate healthcare", "Manage crisis", "Provide nursing care", "Maintain environment"], ans: 0 },
+                { q: "A family that actively participates in community health programs is fulfilling which task?", options: ["Recognize interruptions", "Maintain reciprocal relationship with community", "Provide care to sick", "Manage crises"], ans: 1 },
+                { q: "The ability to cope with the death of a family member or sudden illness is which task?", options: ["Seek care", "Manage health and non‑health crises", "Provide nursing care", "Maintain environment"], ans: 1 },
+                { q: "A family that teaches a diabetic member how to inject insulin at home is performing which task?", options: ["Seek care", "Manage crisis", "Provide nursing care to dependent member", "Maintain environment"], ans: 2 },
+                { q: "The CHN White Book (p. 379) lists how many family health tasks?", options: ["4", "5", "6", "7"], ans: 2 }
+            ] },
+            assessment: { title: "Family Assessment & Tools", next: "phnrole", questions: [
+                { q: "Which tool is a family tree that shows relationships and genetic patterns?", options: ["Ecomap", "Genogram", "Family APGAR", "FHSIS"], ans: 1 },
+                { q: "An ecomap is used to:", options: ["Show family structure only", "Diagram family’s connections with external systems (school, work, health)", "Calculate APGAR score", "Assess income"], ans: 1 },
+                { q: "Family APGAR assesses which dimension?", options: ["Adaptation, Partnership, Growth, Affection, Resolve", "Age, Gender, Profession, Assets, Religion", "Activity, Pulse, Grip, Appearance, Reaction", "None"], ans: 0 },
+                { q: "In a genogram, a square represents:", options: ["Female", "Male", "Deceased", "Marriage"], ans: 1 },
+                { q: "In a genogram, a circle represents:", options: ["Male", "Female", "Divorce", "Child"], ans: 1 },
+                { q: "A diagonal line through a symbol in a genogram indicates:", options: ["Marriage", "Divorce", "Deceased", "Twins"], ans: 2 },
+                { q: "The nursing process in family health includes:", options: ["Assessment, diagnosis, planning, implementation, evaluation", "Only home visits", "Only immunization", "Only family planning"], ans: 0 },
+                { q: "Which assessment tool measures family functioning using five questions?", options: ["Genogram", "Ecomap", "Family APGAR", "CAGE"], ans: 2 },
+                { q: "During a home visit, the PHN should first:", options: ["Greet the family and establish rapport", "Start treatment immediately", "Ask for payment", "Leave the bag outside"], ans: 0 },
+                { q: "The CHN White Book emphasizes collecting data on:", options: ["Family structure", "Socioeconomic factors", "Environmental factors", "All of the above"], ans: 3 }
+            ] },
+            phnrole: { title: "PHN Role in Family Health", next: "mnemonics", questions: [
+                { q: "The PHN’s primary focus in family health is:", options: ["Treating individual diseases", "Empowering the family as a unit", "Only administering vaccines", "Collecting statistics"], ans: 1 },
+                { q: "Which activity is part of the PHN’s role in family assessment?", options: ["Conducting home visits", "Collecting family data (structure, environment, health)", "Identifying health needs", "All of the above"], ans: 3 },
+                { q: "During a home visit, the PHN should:", options: ["Plan with the family", "Set objectives together", "Be flexible", "All of the above"], ans: 3 },
+                { q: "One of the PHN’s functions is to help the family perform:", options: ["Health tasks", "Financial tasks", "Legal tasks", "Political tasks"], ans: 0 },
+                { q: "When a family cannot provide adequate care for a disabled member, the PHN should:", options: ["Ignore", "Refer to social services or home care support", "Do nothing", "Blame the family"], ans: 1 },
+                { q: "Home visits are a visible manifestation of the PHN’s:", options: ["Management function", "Caring function", "Research function", "Advocacy"], ans: 1 },
+                { q: "The PHN uses the nursing process in family health to:", options: ["Systematically address family health problems", "Replace the physician", "Focus only on mothers", "Avoid documentation"], ans: 0 },
+                { q: "Which of the following is NOT a PHN responsibility in family health?", options: ["Health education", "Referral", "Prescribing antibiotics without license", "Home care teaching"], ans: 2 },
+                { q: "The PHN should treat the family as a(n):", options: ["Passive recipient", "Active partner in care", "Obstacle", "Source of income"], ans: 1 },
+                { q: "To empower the family, the PHN should:", options: ["Encourage self‑reliance and decision‑making", "Make all decisions for the family", "Withhold information", "Provide only curative care"], ans: 0 }
+            ] }
+        };
+        // Build final 50-item exam
+        let finalQ = [];
+        for (let sec of ['definitions','structures','healthtasks','assessment','phnrole']) {
+            finalQ = finalQ.concat(quizzes[sec].questions);
+        }
+        while(finalQ.length < 50) finalQ.push({ q: "Which of the following family types consists of two parents and their biological children only?", options: ["Extended", "Nuclear", "Single‑parent", "Blended"], ans: 1 });
+        quizzes['final_quiz'] = { title: "Final 50‑Item Exam: Family Structures & Types", next: null, questions: finalQ };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('definitions')) { unlockedSections.push('definitions'); updateSidebarUI(); } showSection('definitions'); }
+        function showSection(id) {
+            if (!unlockedSections.includes(id) && id !== 'home') { alert("Please pass the quiz at the end of the previous section."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-family-light','text-family-dark','border-r-4','border-family-dark'); btn.classList.add('text-slate-600'); });
+            const active = document.getElementById('btn-'+id); if(active) active.classList.add('bg-family-light','text-family-dark','border-r-4','border-family-dark');
+            if(window.innerWidth<768) document.getElementById('sidebar').classList.add('hidden');
+            document.querySelector('main').scrollTop = 0;
+        }
+        function updateSidebarUI() {
+            ['home','definitions','structures','healthtasks','assessment','phnrole','mnemonics','final_quiz_sec'].forEach(sec=>{
+                const btn = document.getElementById('btn-'+sec); if(!btn) return;
+                const lock = btn.querySelector('.fa-lock'), icon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lock) lock.classList.add('hidden'); if(icon) icon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lock) lock.classList.remove('hidden'); if(icon) icon.classList.add('hidden'); }
+            });
+        }
+        let currentQuiz = null;
+        function openQuiz(sectionId) {
+            currentQuiz = sectionId; const qd = quizzes[sectionId]; if(!qd) return;
+            document.getElementById('quiz-title').innerText = qd.title;
+            const container = document.getElementById('quiz-questions-container'); container.innerHTML = '';
+            qd.questions.forEach((q,idx)=>{
+                let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
+                q.options.forEach((opt,oi)=>{ html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-family"><span>${opt}</span></label>`; });
+                html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`; container.innerHTML += html;
+            });
+            document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qd = quizzes[currentQuiz]; if(!qd) return;
+            let score = 0;
+            for(let i=0;i<qd.questions.length;i++) {
+                const sel = document.querySelector(`input[name="q${i}"]:checked`);
+                const isCorrect = sel && parseInt(sel.value) === qd.questions[i].ans;
+                if(isCorrect) score++;
+                const fbDiv = document.querySelector(`.feedback-${i}`);
+                if(fbDiv) {
+                    fbDiv.classList.remove('hidden');
+                    const correctAns = qd.questions[i].options[qd.questions[i].ans];
+                    if(isCorrect) fbDiv.innerHTML = `<span class="text-green-700"><i class="fa-regular fa-circle-check"></i> Correct</span>`;
+                    else fbDiv.innerHTML = `<span class="text-red-700"><i class="fa-regular fa-circle-xmark"></i> Incorrect. Correct answer: ${correctAns}</span>`;
+                }
+            }
+            const percent = (score/qd.questions.length)*100;
+            const resultDiv = document.getElementById('quiz-result-container');
+            const btn = document.getElementById('quiz-submit-btn'); btn.classList.add('hidden'); resultDiv.classList.remove('hidden');
+            if(percent>=80) {
+                if(currentQuiz === 'final_quiz') {
+                    resultDiv.innerHTML = `<div class="text-amber-500 text-6xl text-center mb-2">🏆</div><h3 class="text-2xl font-black text-center">Family Health Expert!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz()" class="mt-4 w-full bg-slate-800 text-white py-2 rounded-lg">Close Exam</button>`;
+                    return;
+                }
+                if(qd.next && !unlockedSections.includes(qd.next)) { unlockedSections.push(qd.next); if(qd.next === 'mnemonics') unlockedSections.push('final_quiz_sec'); updateSidebarUI(); }
+                resultDiv.innerHTML = `<div class="text-green-600 text-5xl text-center mb-2">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`;
+            } else {
+                resultDiv.innerHTML = `<div class="text-red-500 text-5xl text-center mb-2">✗</div><h3 class="text-2xl font-black text-center">Failed</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%) - need 80%</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`;
+            }
+        }
+        function toggleRecallMode() {
+            const active = !document.body.classList.contains('recall-mode');
+            const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+            if(active) { document.body.classList.add('recall-mode'); toggle.classList.add('bg-family-dark'); knob.classList.add('translate-x-6'); }
+            else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-family-dark'); knob.classList.remove('translate-x-6'); }
+        }
+        function toggleMobileMenu() { const s = document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', ()=>{
+            updateSidebarUI();
+            document.querySelectorAll('.reveal-text').forEach(el=>el.addEventListener('click',function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); }));
+            const flip = document.getElementById('flipCardFamily'); if(flip) flip.addEventListener('click',()=>flip.classList.toggle('flipped'));
+        });
+    </script>
+</body>
+</html>
